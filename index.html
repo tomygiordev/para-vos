@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Feliz Navidad</title>
+  <meta name="description" content="Feliz Navidad, hermosa. Te quiero.">
+
+  <!-- Open Graph / WhatsApp preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Para vos">
+  <meta property="og:description" content="Feliz Navidad, hermosa. Te quiero.">
+  <meta property="og:image" content="https://tomygiordev.github.io/feliz-navidad/assets/poster.jpg">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1920">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="experience" id="experience" data-state="gate">
+    <!-- Opening gift gate -->
+    <section class="gate" id="gate" aria-label="Abrir regalo">
+      <div class="gate-inner">
+        <p class="gate-label">Para vos</p>
+        <h1 class="gate-title">Un detalle de Navidad</h1>
+        <span class="gate-rule" aria-hidden="true"></span>
+        <button class="gate-button" id="openBtn" type="button">
+          Abrir regalo
+        </button>
+        <p class="gate-status" id="gateStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Main bouquet stage -->
+    <section class="stage" id="stage" aria-label="Ramo de margaritas" aria-hidden="true">
+      <div class="stage-visual">
+        <div class="video-frame" id="videoFrame">
+          <video
+            id="loopVideo"
+            class="bouquet-video bouquet-video--loop"
+            src="assets/bouquet-loop.mp4"
+            poster="assets/poster.jpg"
+            muted
+            loop
+            playsinline
+            preload="auto"
+            aria-hidden="true"
+          ></video>
+          <video
+            id="introVideo"
+            class="bouquet-video bouquet-video--intro"
+            src="assets/bouquet-intro.mp4"
+            muted
+            playsinline
+            preload="auto"
+            aria-label="Animación de un ramo de margaritas floreciendo con luces cálidas"
+          ></video>
+        </div>
+
+        <div class="stage-loading" id="stageLoading" role="status" aria-live="polite" hidden>
+          <p>Preparando el ramo...</p>
+        </div>
+
+        <div class="stage-error" id="stageError" role="alert" hidden>
+          <p>No se pudo reproducir el video en este navegador.</p>
+          <button class="text-button" id="retryBtn" type="button">Reintentar</button>
+        </div>
+      </div>
+
+      <article class="dedication" id="dedication" aria-live="polite">
+        <div class="dedication-inner">
+          <span class="dedication-rule" aria-hidden="true"></span>
+          <h2 class="dedication-headline">
+            Feliz Navidad,<br>
+            <em>hermosa</em>
+          </h2>
+          <p class="dedication-note">Te quiero</p>
+        </div>
+      </article>
+
+      <nav class="controls" aria-label="Controles de la animación">
+        <button class="control-btn" id="replayBtn" type="button">
+          Ver florecer
+        </button>
+        <button class="control-btn" id="toggleNoteBtn" type="button" aria-pressed="false">
+          Solo el ramo
+        </button>
+      </nav>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
